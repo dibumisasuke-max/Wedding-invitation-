@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wedding Sheva & Dian</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#0e1a14;color:#fff;overflow:hidden}
+h1,h2{font-family:'Playfair Display',serif}
+
+.section{position:absolute;width:100%;height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;transition:1s}
+.hidden{transform:translateX(100%);opacity:0}
+.active{transform:translateX(0);opacity:1}
+
+/* DOOR VIDEO */
+.door{
+  width:100%;height:100vh;position:absolute;z-index:10;
+  display:flex;justify-content:center;align-items:center;flex-direction:column;
+  background:black;
+}
+.door video{
+  position:absolute;width:100%;height:100%;object-fit:cover;opacity:0.6;
+}
+
+/* HERO */
+.hero{background:linear-gradient(#1f3d2b,#2e6b4c)}
+h1{font-size:3rem;text-align:center}
+.names span{display:block}
+.btn{margin-top:20px;padding:12px 25px;border:none;background:#9be7a6;color:#000;border-radius:30px;cursor:pointer}
+
+/* ANIMATIONS */
+.window{animation:windowOpen 1.5s}
+@keyframes windowOpen{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.drawer{animation:drawerOpen 1.5s}
+@keyframes drawerOpen{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* FALLING LEAVES */
+.leaf{
+ position:absolute;width:20px;height:20px;background:green;border-radius:50%;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ 0%{transform:translateY(-10vh) rotate(0deg)}
+ 100%{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* LIGHT EFFECT */
+.light{
+ position:absolute;width:100%;height:100%;background:radial-gradient(circle at top, rgba(255,255,200,0.2), transparent);
+}
+
+.couple img{width:200px;margin:10px;border-radius:20px}
+.garden{background:linear-gradient(#1f3d2b,#3c8d63)}
+.countdown{margin-top:20px;font-size:1.3rem}
+
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c3ec4c7c1.mp3?filename=beautiful-nasheed-110624.mp3">
+</audio>
+
+<!-- DOOR WITH VIDEO -->
+<div class="door" id="door">
+<video autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-a-door-opening-5176/1080p.mp4" type="video/mp4">
+</video>
+<h2 style="z-index:2">Bismillahirrahmanirrahim</h2>
+<button class="btn" style="z-index:2" onclick="openDoor()">Masuk</button>
+</div>
+
+<script>
+for(let i=0;i<15;i++){
+ let leaf=document.createElement('div');
+ leaf.className='leaf';
+ leaf.style.left=Math.random()*100+'%';
+ leaf.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(leaf);
+}
+</script>
+
+<section class="section hero active" id="page1">
+<div class="light"></div>
+<div class="window">
+<p>The Wedding Of</p>
+<h1 class="names">
+<span>Sheva Haidar</span>
+<span>&</span>
+<span>Dian Hardianti</span>
+</h1>
+<p>29 November 2026</p>
+<button class="btn" onclick="nextPage(2)">Next</button>
+</div>
+</section>
+
+<section class="section hidden garden" id="page2">
+<div class="drawer">
+<h2>Mempelai</h2>
+<div class="couple">
+<img src="https://i.pinimg.com/736x/8d/5f/8f/8d5f8f4a7b8f6b5d8b9a1e2c3d4f5a6b.jpg">
+<img src="https://i.pinimg.com/736x/9a/3f/5c/9a3f5c7a6b4d5c3b2a1f9e8d7c6b5a4f.jpg">
+</div>
+<p>Dengan cinta dan keberkahan</p>
+<button class="btn" onclick="nextPage(3)">Next</button>
+</div>
+</section>
+
+<section class="section hidden" id="page3">
+<div class="window">
+<h2>Detail Acara</h2>
+<p>📍 Masjid Al-Adzom, Tangerang</p>
+<p>🗓 29 November 2026</p>
+<div class="countdown" id="countdown"></div>
+<button class="btn" onclick="nextPage(4)">Next</button>
+</div>
+</section>
+
+<section class="section hidden garden" id="page4">
+<div class="drawer">
+<h2>Terima Kasih</h2>
+<p>Jazakumullahu khairan atas doa dan kehadirannya</p>
+</div>
+</section>
+
+<script>
+function openDoor(){
+ document.getElementById('door').style.display='none';
+ document.getElementById('bgm').play().catch(()=>{});
+}
+
+function nextPage(page){
+ document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById('page'+page).classList.remove('hidden');
+}
+
+const target=new Date("Nov 29, 2026 00:00:00").getTime();
+const el=document.getElementById('countdown');
+setInterval(()=>{
+ const now=new Date().getTime();
+ const gap=target-now;
+ const d=Math.floor(gap/(1000*60*60*24));
+ const h=Math.floor((gap/(1000*60*60))%24);
+ const m=Math.floor((gap/(1000*60))%60);
+ const s=Math.floor((gap/1000)%60);
+ el.innerHTML=`${d} Hari ${h} Jam ${m} Menit ${s} Detik`;
+},1000);
+</script>
+
+</body>
+</html>
